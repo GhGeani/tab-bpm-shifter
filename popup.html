@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tab BPM Shifter</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="card">
+      <h1>Tab BPM Shifter</h1>
+
+      <section class="row">
+        <div>
+          <label class="label">Auto BPM</label>
+          <p class="hint">Always ON (live estimate from recent beats)</p>
+        </div>
+      </section>
+
+      <section class="bpm-box">
+        <div>
+          <p class="label">Estimated source BPM</p>
+          <p><span id="estimatedBpm">--</span> <small id="confidence">(n/a)</small></p>
+        </div>
+        <div>
+          <p class="label">Playback BPM</p>
+          <p><span id="effectiveBpm">--</span></p>
+        </div>
+      </section>
+
+      <section>
+        <label for="manualBpm" class="label">Target BPM (manual)</label>
+        <div class="inline">
+          <input id="manualBpm" type="number" min="40" max="220" step="0.1" placeholder="e.g. 124" />
+          <button id="applyManual">Set</button>
+          <button id="clearManual" class="ghost">Clear</button>
+        </div>
+      </section>
+
+      <p id="status" class="status">Ready.</p>
+    </main>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
